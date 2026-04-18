@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidence - Crime Record Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">🔍 Crime Record Management System</div>
+            <nav>
+                <ul>
+                    <li><a href="/">Dashboard</a></li>
+                    <li><a href="/criminals">Criminals</a></li>
+                    <li><a href="/records">Crime Records</a></li>
+                    <li><a href="/evidence">Evidence</a></li>
+                    <li><a href="/officers">Officers</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="controls">
+            <div class="controls-left">
+                <h1>Evidence Items</h1>
+                <div class="stat-label" th:text="'Total: ' + ${totalEvidence}">Total: 0</div>
+            </div>
+            <a href="/evidence/add" class="btn btn-success">➕ Add Evidence</a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Evidence ID</th>
+                        <th>Record ID</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Found Date</th>
+                        <th>Verified</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="evidence : ${evidences}">
+                        <td th:text="${evidence.evidenceId}">ID</td>
+                        <td th:text="${evidence.recordId}">Record ID</td>
+                        <td th:text="${evidence.type}">Type</td>
+                        <td th:text="${evidence.description}">Description</td>
+                        <td th:text="${evidence.foundDate}">Date</td>
+                        <td>
+                            <span th:if="${evidence.verified}" class="badge badge-success">✓ Yes</span>
+                            <span th:unless="${evidence.verified}" class="badge badge-danger">✗ No</span>
+                        </td>
+                        <td>
+                            <a th:href="'/evidence/view/' + ${evidence.evidenceId}" class="btn btn-info btn-small">View</a>
+                            <a th:href="'/evidence/delete/' + ${evidence.evidenceId}" class="btn btn-danger btn-small"
+                               onclick="return confirm('Delete this evidence?');">Delete</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${evidences.isEmpty()}">
+                        <td colspan="7" style="text-align: center; padding: 2rem;">No evidence found</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Crime Record Management System | Web Edition</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Evidence - Crime Record Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">🔍 Crime Record Management System</div>
+            <nav>
+                <ul>
+                    <li><a href="/">Dashboard</a></li>
+                    <li><a href="/criminals">Criminals</a></li>
+                    <li><a href="/records">Crime Records</a></li>
+                    <li><a href="/evidence">Evidence</a></li>
+                    <li><a href="/officers">Officers</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            <h1>Add New Evidence Item</h1>
+
+            <div th:if="${param.error}" class="alert alert-danger">
+                Error: <span th:text="${param.error}"></span>
+            </div>
+
+            <form method="post" action="/evidence/save">
+                <div class="form-group">
+                    <label for="recordId">Record ID *</label>
+                    <select id="recordId" name="recordId" required>
+                        <option value="">Select Crime Record</option>
+                        <option th:each="record : ${records}" th:value="${record.recordId}"
+                                th:text="${record.recordId + ' - ' + record.crimeType}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Type *</label>
+                    <select id="type" name="type" required>
+                        <option value="">Select Type</option>
+                        <option value="PHYSICAL">Physical</option>
+                        <option value="DOCUMENT">Document</option>
+                        <option value="DIGITAL">Digital</option>
+                        <option value="WITNESS_STATEMENT">Witness Statement</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" placeholder="e.g., Evidence Room A">
+                </div>
+
+                <div class="form-group">
+                    <label for="foundDate">Found Date (yyyy-MM-dd) *</label>
+                    <input type="date" id="foundDate" name="foundDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="officerInCharge">Officer In Charge</label>
+                    <input type="text" id="officerInCharge" name="officerInCharge">
+                </div>
+
+                <div class="form-group">
+                    <input type="checkbox" id="verified" name="verified">
+                    <label for="verified" style="display: inline; margin-left: 0.5rem;">Verified</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status *</label>
+                    <select id="status" name="status" required>
+                        <option value="">Select Status</option>
+                        <option value="COLLECTED">Collected</option>
+                        <option value="ANALYZED">Analyzed</option>
+                        <option value="ARCHIVED">Archived</option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-success">Save Evidence</button>
+                    <a href="/evidence" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Crime Record Management System | Web Edition</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Criminal - Crime Record Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">🔍 Crime Record Management System</div>
+            <nav>
+                <ul>
+                    <li><a href="/">Dashboard</a></li>
+                    <li><a href="/criminals">Criminals</a></li>
+                    <li><a href="/records">Crime Records</a></li>
+                    <li><a href="/evidence">Evidence</a></li>
+                    <li><a href="/officers">Officers</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="detail-card">
+            <h1>Criminal Record Details</h1>
+
+            <div th:if="${criminal}">
+                <div class="detail-row">
+                    <span class="detail-label">Criminal ID:</span>
+                    <span class="detail-value" th:text="${criminal.criminalId}">ID</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">First Name:</span>
+                    <span class="detail-value" th:text="${criminal.firstName}">First Name</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Last Name:</span>
+                    <span class="detail-value" th:text="${criminal.lastName}">Last Name</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Date of Birth:</span>
+                    <span class="detail-value" th:text="${criminal.dateOfBirth}">DOB</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Gender:</span>
+                    <span class="detail-value" th:text="${criminal.gender}">Gender</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Address:</span>
+                    <span class="detail-value" th:text="${criminal.address}">Address</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Phone Number:</span>
+                    <span class="detail-value" th:text="${criminal.phoneNumber}">Phone</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Email:</span>
+                    <span class="detail-value" th:text="${criminal.email}">Email</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Status:</span>
+                    <span class="detail-value">
+                        <span class="badge" 
+                              th:classappend="${criminal.status == 'ACTIVE' ? 'badge-success' : criminal.status == 'ARRESTED' ? 'badge-danger' : 'badge-warning'}"
+                              th:text="${criminal.status}">Status</span>
+                    </span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Record Date:</span>
+                    <span class="detail-value" th:text="${criminal.recordDate}">Date</span>
+                </div>
+
+                <div class="btn-group" style="margin-top: 2rem;">
+                    <a th:href="'/criminals/delete/' + ${criminal.criminalId}" class="btn btn-danger" 
+                       onclick="return confirm('Delete this criminal?');">Delete</a>
+                    <a href="/criminals" class="btn btn-secondary">Back to List</a>
+                </div>
+            </div>
+
+            <div th:if="!${criminal}" style="text-align: center; padding: 3rem;">
+                <p>Criminal not found</p>
+                <a href="/criminals" class="btn btn-primary">Back to List</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Crime Record Management System | Web Edition</p>
+    </footer>
+</body>
+</html>

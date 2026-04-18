@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Record Management System - Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">🔍 Crime Record Management System</div>
+            <nav>
+                <ul>
+                    <li><a href="/">Dashboard</a></li>
+                    <li><a href="/criminals">Criminals</a></li>
+                    <li><a href="/records">Crime Records</a></li>
+                    <li><a href="/evidence">Evidence</a></li>
+                    <li><a href="/officers">Officers</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 style="margin-bottom: 2rem; color: #1e3c72;">System Dashboard</h1>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Criminals</div>
+                <div class="stat-number" th:text="${totalCriminals}">0</div>
+                <a href="/criminals" class="btn btn-primary btn-small">View All</a>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Crime Records</div>
+                <div class="stat-number" th:text="${totalRecords}">0</div>
+                <a href="/records" class="btn btn-primary btn-small">View All</a>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Evidence Items</div>
+                <div class="stat-number" th:text="${totalEvidence}">0</div>
+                <a href="/evidence" class="btn btn-primary btn-small">View All</a>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Police Officers</div>
+                <div class="stat-number" th:text="${totalOfficers}">0</div>
+                <a href="/officers" class="btn btn-primary btn-small">View All</a>
+            </div>
+        </div>
+
+        <h2 style="margin: 3rem 0 1.5rem 0; color: #1e3c72;">Case Status Overview</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Open Cases</div>
+                <div class="stat-number" style="color: #dc3545;" th:text="${openCases}">0</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Under Investigation</div>
+                <div class="stat-number" style="color: #ffc107;" th:text="${investigatingCases}">0</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Solved Cases</div>
+                <div class="stat-number" style="color: #28a745;" th:text="${solvedCases}">0</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <h2 style="color: #1e3c72; margin-bottom: 1.5rem;">Quick Actions</h2>
+            <div class="stats-grid">
+                <div style="background: white; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center;">
+                    <h3 style="margin-bottom: 1rem;">Add New Criminal</h3>
+                    <a href="/criminals/add" class="btn btn-success">➕ Add Criminal</a>
+                </div>
+
+                <div style="background: white; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center;">
+                    <h3 style="margin-bottom: 1rem;">Record New Crime</h3>
+                    <a href="/records/add" class="btn btn-success">📋 Record Crime</a>
+                </div>
+
+                <div style="background: white; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center;">
+                    <h3 style="margin-bottom: 1rem;">Add Evidence</h3>
+                    <a href="/evidence/add" class="btn btn-success">🔬 Add Evidence</a>
+                </div>
+
+                <div style="background: white; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center;">
+                    <h3 style="margin-bottom: 1rem;">Register Officer</h3>
+                    <a href="/officers/add" class="btn btn-success">👮 Add Officer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Crime Record Management System | Web Edition | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

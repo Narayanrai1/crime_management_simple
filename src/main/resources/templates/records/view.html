@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Crime Record - Crime Record Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">🔍 Crime Record Management System</div>
+            <nav>
+                <ul>
+                    <li><a href="/">Dashboard</a></li>
+                    <li><a href="/criminals">Criminals</a></li>
+                    <li><a href="/records">Crime Records</a></li>
+                    <li><a href="/evidence">Evidence</a></li>
+                    <li><a href="/officers">Officers</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="detail-card">
+            <h1>Crime Record Details</h1>
+
+            <div th:if="${record}">
+                <div class="detail-row">
+                    <span class="detail-label">Record ID:</span>
+                    <span class="detail-value" th:text="${record.recordId}">ID</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Criminal ID:</span>
+                    <span class="detail-value" th:text="${record.criminalId}">Criminal ID</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Crime Type:</span>
+                    <span class="detail-value" th:text="${record.crimeType}">Crime Type</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Description:</span>
+                    <span class="detail-value" th:text="${record.description}">Description</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Crime Date:</span>
+                    <span class="detail-value" th:text="${record.crimeDate}">Date</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Location:</span>
+                    <span class="detail-value" th:text="${record.location}">Location</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Severity:</span>
+                    <span class="detail-value">
+                        <span class="badge" 
+                              th:classappend="${record.severity == 'HIGH' || record.severity == 'CRITICAL' ? 'badge-danger' : record.severity == 'MEDIUM' ? 'badge-warning' : 'badge-success'}"
+                              th:text="${record.severity}">Severity</span>
+                    </span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Status:</span>
+                    <span class="detail-value">
+                        <span class="badge" 
+                              th:classappend="${record.status == 'OPEN' ? 'badge-danger' : record.status == 'SOLVED' ? 'badge-success' : 'badge-warning'}"
+                              th:text="${record.status}">Status</span>
+                    </span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Investigating Officer:</span>
+                    <span class="detail-value" th:text="${record.investigatingOfficerId}">Officer</span>
+                </div>
+
+                <div class="btn-group" style="margin-top: 2rem;">
+                    <a th:href="'/records/delete/' + ${record.recordId}" class="btn btn-danger" 
+                       onclick="return confirm('Delete this record?');">Delete</a>
+                    <a href="/records" class="btn btn-secondary">Back to List</a>
+                </div>
+            </div>
+
+            <div th:if="!${record}" style="text-align: center; padding: 3rem;">
+                <p>Crime record not found</p>
+                <a href="/records" class="btn btn-primary">Back to List</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Crime Record Management System | Web Edition</p>
+    </footer>
+</body>
+</html>

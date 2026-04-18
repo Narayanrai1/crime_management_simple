@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Crime Record - Crime Record Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">🔍 Crime Record Management System</div>
+            <nav>
+                <ul>
+                    <li><a href="/">Dashboard</a></li>
+                    <li><a href="/criminals">Criminals</a></li>
+                    <li><a href="/records">Crime Records</a></li>
+                    <li><a href="/evidence">Evidence</a></li>
+                    <li><a href="/officers">Officers</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            <h1>Add New Crime Record</h1>
+
+            <div th:if="${param.error}" class="alert alert-danger">
+                Error: <span th:text="${param.error}"></span>
+            </div>
+
+            <form method="post" action="/records/save">
+                <div class="form-group">
+                    <label for="criminalId">Criminal ID *</label>
+                    <select id="criminalId" name="criminalId" required>
+                        <option value="">Select Criminal</option>
+                        <option th:each="criminal : ${criminals}" th:value="${criminal.criminalId}" 
+                                th:text="${criminal.criminalId + ' - ' + criminal.firstName + ' ' + criminal.lastName}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="crimeType">Crime Type *</label>
+                    <input type="text" id="crimeType" name="crimeType" required placeholder="e.g., Theft, Assault">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="crimeDate">Crime Date (yyyy-MM-dd) *</label>
+                    <input type="date" id="crimeDate" name="crimeDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" placeholder="e.g., Downtown District">
+                </div>
+
+                <div class="form-group">
+                    <label for="severity">Severity *</label>
+                    <select id="severity" name="severity" required>
+                        <option value="">Select Severity</option>
+                        <option value="LOW">Low</option>
+                        <option value="MEDIUM">Medium</option>
+                        <option value="HIGH">High</option>
+                        <option value="CRITICAL">Critical</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status *</label>
+                    <select id="status" name="status" required>
+                        <option value="">Select Status</option>
+                        <option value="OPEN">Open</option>
+                        <option value="UNDER_INVESTIGATION">Under Investigation</option>
+                        <option value="CLOSED">Closed</option>
+                        <option value="SOLVED">Solved</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="officerId">Officer ID</label>
+                    <select id="officerId" name="officerId">
+                        <option value="">Select Officer</option>
+                        <option th:each="officer : ${officers}" th:value="${officer.officerId}"
+                                th:text="${officer.officerId + ' - ' + officer.firstName + ' ' + officer.lastName}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-success">Save Record</button>
+                    <a href="/records" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Crime Record Management System | Web Edition</p>
+    </footer>
+</body>
+</html>

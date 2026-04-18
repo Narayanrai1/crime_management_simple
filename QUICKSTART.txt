@@ -1,0 +1,242 @@
+======================================================================
+              QUICK START GUIDE
+       Crime Record Management System
+======================================================================
+
+PROJECT LOCATION:
+  C:\Users\naray\OneDrive\Desktop\OOPS PROJECT\
+
+STEP 1: COMPILE THE PROJECT
+  -----------------------------------------------------------------------
+  Option A (Windows):
+    1. Open Command Prompt or PowerShell
+    2. Navigate to project directory:
+       cd "C:\Users\naray\OneDrive\Desktop\OOPS PROJECT"
+    3. Run compile script:
+       .\compile.bat
+  
+  Option B (Linux/Mac):
+    1. Open Terminal
+    2. Navigate to project directory
+    3. Run compile script:
+       ./compile.sh
+
+STEP 2: RUN THE APPLICATION
+  -----------------------------------------------------------------------
+  Option A (Windows):
+    .\run.bat
+  
+  Option B (Linux/Mac):
+    ./run.sh
+  
+  Option C (Manual - All Platforms):
+    java -cp bin com.crimerecord.Main
+
+STEP 3: USING THE APPLICATION
+  -----------------------------------------------------------------------
+  Upon running, you'll see the main menu with these options:
+  
+  1. Manage Criminals
+     - Add new criminal records
+     - Search criminal by ID or name
+     - Update criminal details
+     - Delete criminal records
+  
+  2. Manage Crime Records
+     - Create crime incidents linked to criminals
+     - Track crime type, date, and severity
+     - Search by status, type, or criminal
+     - Update case status
+  
+  3. Manage Evidence
+     - Add evidence items to crime records
+     - Track evidence location and verification
+     - Search evidence by record or type
+  
+  4. Manage Officers
+     - Register police officers
+     - Search by rank or department
+     - Update officer information
+  
+  5. View Dashboard
+     - See system statistics
+     - Monitor open and solved cases
+  
+  6. Exit
+     - Close the application
+
+SAMPLE DATA ENTRY:
+  -----------------------------------------------------------------------
+  
+  ADDING A CRIMINAL:
+    Menu 1 → Add Criminal
+    First Name: John
+    Last Name: Doe
+    DOB: 1990-05-15
+    Gender: Male
+    Address: 123 Main St
+    Phone: 555-1234
+    Email: john@email.com
+    Status: ACTIVE
+    
+    Result: Criminal ID CRIM1001 created
+  
+  ADDING AN OFFICER:
+    Menu 4 → Add Officer
+    First Name: Jane
+    Last Name: Smith
+    Badge Number: B001
+    Rank: INSPECTOR
+    Department: Homicide
+    Phone: 555-5678
+    Email: jane@police.gov
+    Join Date: 2015-03-20
+    Status: ACTIVE
+    
+    Result: Officer ID OFF2001 added
+  
+  CREATING CRIME RECORD:
+    Menu 2 → Add Crime Record
+    Criminal ID: CRIM1001
+    Crime Type: Theft
+    Description: Retail theft incident
+    Crime Date: 2025-03-28
+    Location: Downtown Mall
+    Severity: MEDIUM
+    Status: OPEN
+    Investigating Officer: OFF2001
+    
+    Result: Crime Record REC5001 created
+  
+  ADDING EVIDENCE:
+    Menu 3 → Add Evidence
+    Record ID: REC5001
+    Type: PHYSICAL
+    Description: Stolen merchandise
+    Location: Evidence Room A
+    Found Date: 2025-03-28
+    Officer: OFF2001
+    Verified: true
+    Status: COLLECTED
+    
+    Result: Evidence ID EVI3001 created
+
+KEY FEATURES:
+  -----------------------------------------------------------------------
+  ✓ Unique ID generation for all records
+  ✓ Persistent data storage (serialized files)
+  ✓ Comprehensive search functionality
+  ✓ Interactive menu-driven interface
+  ✓ Real-time data updates
+  ✓ System dashboard with statistics
+  ✓ Input validation and error handling
+  ✓ Easy add, update, delete operations
+
+DATA FILES:
+  -----------------------------------------------------------------------
+  Data is automatically saved in:
+  
+  C:\Users\naray\OneDrive\Desktop\OOPS PROJECT\data\
+  ├── criminals.dat          (Criminal records)
+  ├── crimerecords.dat       (Crime incidents)
+  ├── evidence.dat           (Evidence items)
+  └── officers.dat           (Police officers)
+
+TROUBLESHOOTING:
+  -----------------------------------------------------------------------
+  
+  Q: Compilation error "cannot find symbol"
+  A: Ensure all .java files are in correct directories
+  
+  Q: "Class not found" when running
+  A: Recompile the project: .\compile.bat
+  
+  Q: Date format error
+  A: Always use format: yyyy-MM-dd (example: 2025-03-30)
+  
+  Q: No data appears after running
+  A: This is normal for first run - data directory is created
+     automatically. Start by adding a criminal first.
+  
+  Q: Application freezes
+  A: Check if waiting for input - press Enter to continue
+
+FILE STRUCTURE:
+  -----------------------------------------------------------------------
+  OOPS PROJECT/
+  ├── src/main/java/com/crimerecord/
+  │   ├── Main.java                      (Entry point)
+  │   ├── model/
+  │   │   ├── Criminal.java
+  │   │   ├── CrimeRecord.java
+  │   │   ├── Evidence.java
+  │   │   └── Officer.java
+  │   ├── dao/
+  │   │   ├── CriminalDAO.java
+  │   │   ├── CrimeRecordDAO.java
+  │   │   ├── EvidenceDAO.java
+  │   │   └── OfficerDAO.java
+  │   ├── service/
+  │   │   ├── CriminalService.java
+  │   │   ├── CrimeRecordService.java
+  │   │   ├── EvidenceService.java
+  │   │   └── OfficerService.java
+  │   ├── ui/
+  │   │   └── CrimeRecordManagementUI.java
+  │   └── util/
+  │       ├── FileManager.java
+  │       └── IdGenerator.java
+  │
+  ├── bin/                               (Compiled classes)
+  │   └── com/crimerecord/...
+  │
+  ├── data/                              (Data storage)
+  │   ├── criminals.dat
+  │   ├── crimerecords.dat
+  │   ├── evidence.dat
+  │   └── officers.dat
+  │
+  ├── compile.bat                        (Windows compiler)
+  ├── run.bat                            (Windows runner)
+  ├── compile.sh                         (Linux/Mac compiler)
+  ├── run.sh                             (Linux/Mac runner)
+  ├── README.md                          (Full documentation)
+  └── QUICKSTART.txt                     (This file)
+
+REGULAR IDS GENERATED:
+  -----------------------------------------------------------------------
+  Criminals:       CRIM1001, CRIM1002, CRIM1003, ...
+  Crime Records:   REC5001, REC5002, REC5003, ...
+  Evidence:        EVI3001, EVI3002, EVI3003, ...
+  Officers:        OFF2001, OFF2002, OFF2003, ...
+
+SYSTEM REQUIREMENTS:
+  -----------------------------------------------------------------------
+  ✓ Java JDK 8 or higher
+  ✓ 50 MB free disk space
+  ✓ Windows, Linux, or macOS
+  ✓ Command prompt/Terminal access
+
+WHAT'S INCLUDED:
+  -----------------------------------------------------------------------
+  ✓ 4 Model classes (Criminal, CrimeRecord, Evidence, Officer)
+  ✓ 4 DAO classes for data persistence
+  ✓ 4 Service classes for business logic
+  ✓ 1 Interactive UI with menu system
+  ✓ 2 Utility classes (FileManager, IdGenerator)
+  ✓ 1 Main entry point
+  ✓ Complete documentation
+  ✓ Build scripts for Windows, Linux, Mac
+  ✓ Ready-to-use data persistence
+
+NEXT STEPS:
+  -----------------------------------------------------------------------
+  1. Compile: .\compile.bat
+  2. Run: .\run.bat
+  3. Try adding some sample data
+  4. Explore all features
+  5. Read README.md for detailed documentation
+
+======================================================================
+                        ENJOY USING THE SYSTEM!
+======================================================================

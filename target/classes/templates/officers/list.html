@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officers - Crime Record Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">🔍 Crime Record Management System</div>
+            <nav>
+                <ul>
+                    <li><a href="/">Dashboard</a></li>
+                    <li><a href="/criminals">Criminals</a></li>
+                    <li><a href="/records">Crime Records</a></li>
+                    <li><a href="/evidence">Evidence</a></li>
+                    <li><a href="/officers">Officers</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="controls">
+            <div class="controls-left">
+                <h1>Police Officers</h1>
+                <div class="stat-label" th:text="'Total: ' + ${totalOfficers}">Total: 0</div>
+            </div>
+            <a href="/officers/add" class="btn btn-success">➕ Add Officer</a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Officer ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Badge Number</th>
+                        <th>Rank</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="officer : ${officers}">
+                        <td th:text="${officer.officerId}">ID</td>
+                        <td th:text="${officer.firstName}">First Name</td>
+                        <td th:text="${officer.lastName}">Last Name</td>
+                        <td th:text="${officer.badgeNumber}">Badge</td>
+                        <td th:text="${officer.rank}">Rank</td>
+                        <td th:text="${officer.department}">Department</td>
+                        <td>
+                            <span class="badge" 
+                                  th:classappend="${officer.status == 'ACTIVE' ? 'badge-success' : 'badge-warning'}"
+                                  th:text="${officer.status}">Status</span>
+                        </td>
+                        <td>
+                            <a th:href="'/officers/view/' + ${officer.officerId}" class="btn btn-info btn-small">View</a>
+                            <a th:href="'/officers/delete/' + ${officer.officerId}" class="btn btn-danger btn-small"
+                               onclick="return confirm('Delete this officer?');">Delete</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${officers.isEmpty()}">
+                        <td colspan="8" style="text-align: center; padding: 2rem;">No officers found</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Crime Record Management System | Web Edition</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Records - Crime Record Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">🔍 Crime Record Management System</div>
+            <nav>
+                <ul>
+                    <li><a href="/">Dashboard</a></li>
+                    <li><a href="/criminals">Criminals</a></li>
+                    <li><a href="/records">Crime Records</a></li>
+                    <li><a href="/evidence">Evidence</a></li>
+                    <li><a href="/officers">Officers</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="controls">
+            <div class="controls-left">
+                <h1>Crime Records</h1>
+                <div class="stat-label" th:text="'Total: ' + ${totalRecords}">Total: 0</div>
+            </div>
+            <a href="/records/add" class="btn btn-success">➕ Add New Record</a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Record ID</th>
+                        <th>Criminal ID</th>
+                        <th>Crime Type</th>
+                        <th>Date</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="record : ${records}">
+                        <td th:text="${record.recordId}">ID</td>
+                        <td th:text="${record.criminalId}">Criminal ID</td>
+                        <td th:text="${record.crimeType}">Crime Type</td>
+                        <td th:text="${record.crimeDate}">Date</td>
+                        <td>
+                            <span class="badge" 
+                                  th:classappend="${record.severity == 'HIGH' || record.severity == 'CRITICAL' ? 'badge-danger' : record.severity == 'MEDIUM' ? 'badge-warning' : 'badge-success'}"
+                                  th:text="${record.severity}">Severity</span>
+                        </td>
+                        <td>
+                            <span class="badge" 
+                                  th:classappend="${record.status == 'OPEN' ? 'badge-danger' : record.status == 'SOLVED' ? 'badge-success' : 'badge-warning'}"
+                                  th:text="${record.status}">Status</span>
+                        </td>
+                        <td>
+                            <a th:href="'/records/view/' + ${record.recordId}" class="btn btn-info btn-small">View</a>
+                            <a th:href="'/records/delete/' + ${record.recordId}" class="btn btn-danger btn-small"
+                               onclick="return confirm('Delete this record?');">Delete</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${records.isEmpty()}">
+                        <td colspan="7" style="text-align: center; padding: 2rem;">No crime records found</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Crime Record Management System | Web Edition</p>
+    </footer>
+</body>
+</html>
